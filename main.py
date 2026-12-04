@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent
-DATA_FILE = ROOT / "data" / "banking-clients.csv"
+DATA_FILE = ROOT / "banking-clients.csv"
 OUTPUT_DIR = ROOT / "outputs"
 DB_FILE = OUTPUT_DIR / "banking_analysis.db"
 
@@ -41,7 +41,7 @@ def run_sql_analysis(df):
     OUTPUT_DIR.mkdir(exist_ok=True)
     with sqlite3.connect(DB_FILE) as conn:
         df.to_sql("banking_clients", conn, if_exists="replace", index=False)
-        sql_text = (ROOT / "sql" / "analysis.sql").read_text(encoding="utf-8")
+        sql_text = (ROOT / "analysis.sql").read_text(encoding="utf-8")
         # Execute each SELECT query and save its result as a CSV.
         queries = [q.strip() for q in sql_text.split(";") if q.strip()]
         for index, query in enumerate(queries, start=1):
